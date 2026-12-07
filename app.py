@@ -2,16 +2,12 @@ import random
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+from sorting_algorithms import SORTS, make_steps
 
 st.set_page_config(page_title="Algorithm Simulation Lab", page_icon="🧭", layout="wide")
 st.title("🧭 Algorithm Simulation Lab")
 st.caption("An interactive algorithm-learning simulator with step-by-step state, comparisons, and complexity explanations.")
 
-SORTS = {
-    "Bubble Sort": {"best":"O(n)","average":"O(n²)","worst":"O(n²)","space":"O(1)","idea":"Repeatedly compare neighboring values and swap them when they are out of order."},
-    "Selection Sort": {"best":"O(n²)","average":"O(n²)","worst":"O(n²)","space":"O(1)","idea":"Find the smallest remaining value and move it to the next sorted position."},
-    "Insertion Sort": {"best":"O(n)","average":"O(n²)","worst":"O(n²)","space":"O(1)","idea":"Grow a sorted prefix by inserting each next value into its correct position."},
-}
 
 
 with st.sidebar:
