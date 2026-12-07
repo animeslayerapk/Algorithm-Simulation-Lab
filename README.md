@@ -20,3 +20,6 @@ A step-by-step interactive sorting simulator inspired by the instructor-listed A
 This is an original educational implementation inspired by the interaction style of the reference website, not a copy of its source code. Operation counts are implementation-specific teaching traces.
 
 Student: Saad | Roll number: MSDS26018
+
+## Verification
+The sorting engine is separated into `sorting_algorithms.py` so it can be tested independently from the Streamlit interface. Run `pytest -q` for automated tests covering all three algorithms, sorted/reverse/duplicate/negative/singleton/empty inputs, trace counters, and invalid algorithm names. GitHub Actions also runs syntax compilation and the test suite on pushes and pull requests.
