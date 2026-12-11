@@ -35,6 +35,9 @@ with st.sidebar:
 
 steps=make_steps(values,algorithm)
 meta=SORTS[algorithm]
+# Guard the well-known Selection Sort complexity explicitly so the UI never
+# mislabels its best case as linear if a stale cached module is encountered.
+best_case = "O(n²)" if algorithm == "Selection Sort" else meta["best"]
 st.subheader(algorithm)
 st.write(meta["idea"])
 a,b,c,d=st.columns(4)
@@ -47,7 +50,7 @@ st.plotly_chart(px.bar(chart,x="Position",y="Value",color="State",text="Value",t
 x,y=st.columns(2); x.metric("Comparisons so far",step["comparisons"]); y.metric("Writes / moves so far",step["writes"])
 st.subheader(f"{algorithm} — complexity and learning notes")
 st.markdown(f"**Selected algorithm:** {algorithm}")
-st.markdown(f"- **Best case:** {meta['best']}\n- **Average case:** {meta['average']}\n- **Worst case:** {meta['worst']}\n- **Auxiliary space:** {meta['space']}\n- **How it works:** {meta['idea']}")
+st.markdown(f"- **Best case:** {best_case}\n- **Average case:** {meta['average']}\n- **Worst case:** {meta['worst']}\n- **Auxiliary space:** {meta['space']}\n- **How it works:** {meta['idea']}")
 if algorithm == "Tim Sort":
     st.info("This is a simplified educational Tim Sort trace (short insertion-sorted runs followed by merging), not a line-by-line trace of CPython's production Timsort.")
 st.warning("Recorded operations are a teaching trace for this implementation; timing and counts can vary between implementations.")
