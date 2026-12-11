@@ -26,4 +26,4 @@ def test_trace_counters_never_decrease():
 
 def test_unknown_algorithm_is_rejected():
     with pytest.raises(ValueError):
-        make_steps([3, 1], "Merge Sort")
+        make_steps([3, 1], "Bogus Sort")
