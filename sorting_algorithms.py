@@ -28,7 +28,7 @@ SORTS = {
         "best": "O(n log n)", "average": "O(n log n)", "worst": "O(n log n)", "space": "O(1)",
         "idea": "Build a max heap, then repeatedly move the largest value to the end.",
     },
-    "Tim Sort (educational)": {
+    "Tim Sort": {
         "best": "O(n)", "average": "O(n log n)", "worst": "O(n log n)", "space": "O(n)",
         "idea": "Sort short runs with insertion sort, then merge the runs (a simplified TimSort teaching model).",
     },
