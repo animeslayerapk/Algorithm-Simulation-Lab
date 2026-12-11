@@ -45,12 +45,12 @@ st.info(f"Step {step_no+1}/{len(steps)} — {step['message']}")
 chart=pd.DataFrame({"Position":list(range(len(step["array"]))),"Value":step["array"],"State":["Active" if i in step["active"] else "Other" for i in range(len(step["array"]))]})
 st.plotly_chart(px.bar(chart,x="Position",y="Value",color="State",text="Value",title="Array state at selected step"),use_container_width=True)
 x,y=st.columns(2); x.metric("Comparisons so far",step["comparisons"]); y.metric("Writes / moves so far",step["writes"])
-with st.expander(f"{algorithm} — complexity and learning notes"):
-    st.markdown(f"**Selected algorithm:** {algorithm}")
-    st.markdown(f"- **Best case:** {meta['best']}\n- **Average case:** {meta['average']}\n- **Worst case:** {meta['worst']}\n- **Auxiliary space:** {meta['space']}\n- **How it works:** {meta['idea']}")
-    if algorithm == "Tim Sort":
-        st.info("This is a simplified educational Tim Sort trace (short insertion-sorted runs followed by merging), not a line-by-line trace of CPython's production Timsort.")
-    st.warning("Recorded operations are a teaching trace for this implementation; timing and counts can vary between implementations.")
+st.subheader(f"{algorithm} — complexity and learning notes")
+st.markdown(f"**Selected algorithm:** {algorithm}")
+st.markdown(f"- **Best case:** {meta['best']}\n- **Average case:** {meta['average']}\n- **Worst case:** {meta['worst']}\n- **Auxiliary space:** {meta['space']}\n- **How it works:** {meta['idea']}")
+if algorithm == "Tim Sort":
+    st.info("This is a simplified educational Tim Sort trace (short insertion-sorted runs followed by merging), not a line-by-line trace of CPython's production Timsort.")
+st.warning("Recorded operations are a teaching trace for this implementation; timing and counts can vary between implementations.")
 trace=pd.DataFrame([{"step":i+1,"message":s["message"],"array_state":str(s["array"]),"comparisons":s["comparisons"],"writes":s["writes"]} for i,s in enumerate(steps)])
 st.download_button("Download full simulation trace (CSV)",trace.to_csv(index=False).encode(),"algorithm_trace.csv","text/csv")
 st.subheader("Compare sorting algorithms on the same input")
