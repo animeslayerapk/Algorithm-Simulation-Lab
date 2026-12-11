@@ -1,8 +1,15 @@
 import random
+import importlib
 import streamlit as st
 import pandas as pd
 import plotly.express as px
-from sorting_algorithms import SORTS, make_steps
+import sorting_algorithms
+
+# Explicitly reload the local algorithm module so hosted reruns cannot keep a
+# stale cached SORTS dictionary after a GitHub deployment.
+sorting_algorithms = importlib.reload(sorting_algorithms)
+SORTS = sorting_algorithms.SORTS
+make_steps = sorting_algorithms.make_steps
 
 st.set_page_config(page_title="Algorithm Simulation Lab", page_icon="🧭", layout="wide")
 st.title("🧭 Algorithm Simulation Lab")
