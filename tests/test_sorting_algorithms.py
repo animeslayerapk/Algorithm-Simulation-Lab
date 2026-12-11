@@ -27,3 +27,17 @@ def test_trace_counters_never_decrease():
 def test_unknown_algorithm_is_rejected():
     with pytest.raises(ValueError):
         make_steps([3, 1], "Bogus Sort")
+
+def test_complexity_metadata_is_correct_for_all_sorts():
+    assert SORTS["Bubble Sort"]["best"] == "O(n)"
+    assert SORTS["Selection Sort"]["best"] == "O(n²)"
+    assert SORTS["Selection Sort"]["average"] == "O(n²)"
+    assert SORTS["Selection Sort"]["worst"] == "O(n²)"
+    assert SORTS["Insertion Sort"]["best"] == "O(n)"
+    assert SORTS["Merge Sort"]["average"] == "O(n log n)"
+    assert SORTS["Quick Sort"]["best"] == "O(n log n)"
+    assert SORTS["Quick Sort"]["average"] == "O(n log n)"
+    assert SORTS["Quick Sort"]["worst"] == "O(n²)"
+    assert SORTS["Heap Sort"]["space"] == "O(1)"
+    assert SORTS["Tim Sort"]["best"] == "O(n)"
+    assert SORTS["Tim Sort"]["average"] == "O(n log n)"
