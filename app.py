@@ -7,6 +7,7 @@ from sorting_algorithms import SORTS, make_steps
 st.set_page_config(page_title="Algorithm Simulation Lab", page_icon="🧭", layout="wide")
 st.title("🧭 Algorithm Simulation Lab")
 st.caption("An interactive algorithm-learning simulator with step-by-step state, comparisons, and complexity explanations.")
+st.caption("Algorithms: Bubble, Selection, Insertion, Merge, Quick, Heap, and Tim Sort (educational trace). Build 2026.12.11")
 
 
 
